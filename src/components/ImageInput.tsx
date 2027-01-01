@@ -1,5 +1,5 @@
 import { useDispatch } from "react-redux";
-import { setImageURL, setImageName, setImageSize, setImageWidth, setImageHeight, setCurrentStage } from "../redux/image-reducer";
+import { setImageURL, setImageName, setImageSize, setImageWidth, setImageHeight, setCurrentStage, setIsFailed } from "../redux/image-reducer";
 
 const ImageInputC = () => {
     const dispatch = useDispatch()
@@ -11,6 +11,7 @@ const ImageInputC = () => {
         dispatch(setImageURL(img.src))
         dispatch(setImageName(e.target.files[0].name))
         dispatch(setImageSize(e.target.files[0].size))
+        dispatch(setIsFailed(false))
 
         img.onload = () => {
             dispatch(setImageWidth(img.width))

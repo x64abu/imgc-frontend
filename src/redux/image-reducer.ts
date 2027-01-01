@@ -12,9 +12,9 @@ export const imageSlice = createSlice({
         imageHeight: 0,
         // 1-95: Default value is 60
         qualityValue: 60,
-        // All stages: Input(Default), Confirm, Upload, Output
+        // All stages: Input(Default), Confirm, Compress, Output
         currentStage: 'Input',
-        // Upload status
+        // Compression status
         isFailed: false
     },
     reducers: {

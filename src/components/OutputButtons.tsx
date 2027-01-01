@@ -22,7 +22,7 @@ const OutputButtonsC = () => {
                 }
             }}>
                 <div className="flex">
-                    <a href={outputURL} download={`compressed-${imageName}`}>
+                    <a href={outputURL} download={`compressed-${imageName.replace(/\.[^.]+$/, ".jpg")}`}>
                         <Button type="primary" icon={<DownloadOutlined />} className="mr-[10px]">
                             Download
                         </Button>

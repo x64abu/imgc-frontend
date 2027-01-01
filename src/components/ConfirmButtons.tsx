@@ -1,7 +1,7 @@
 import { useDispatch } from "react-redux";
 import { setCurrentStage } from "../redux/image-reducer";
 import { Button, ConfigProvider } from "antd";
-import { CloseOutlined, CloudUploadOutlined } from "@ant-design/icons";
+import { CloseOutlined, FileZipOutlined } from "@ant-design/icons";
 
 const ConfirmButtonsC = () => {
     const dispatch = useDispatch()
@@ -18,8 +18,8 @@ const ConfirmButtonsC = () => {
                         }
                     }
                 }}>
-                    <Button type="primary" icon={<CloudUploadOutlined />} className="mr-[10px]" onClick={() => dispatch(setCurrentStage('Upload'))}>
-                        Upload
+                    <Button type="primary" icon={<FileZipOutlined />} className="mr-[10px]" onClick={() => dispatch(setCurrentStage('Compress'))}>
+                        Compress
                     </Button>
                     <Button type="primary" icon={<CloseOutlined />} onClick={() => dispatch(setCurrentStage('Input'))}>
                         Cancel

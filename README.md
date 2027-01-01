@@ -2,6 +2,8 @@
 
 **Online Image Compressor UI with ReactJS, Ant Design, Tailwind CSS**
 
+Images are compressed locally in the browser; no backend or image upload is required.
+
 <div align="center">
 
 ![](preview.png)

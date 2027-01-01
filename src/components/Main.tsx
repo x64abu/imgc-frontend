@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
 import ImageInputC from "./ImageInput";
 import ConfirmInputC from "./ConfirmInput";
-import UploadC from "./Upload";
+import CompressC from "./Compress";
 import OutputC from "./Output";
 
 const MainC = () => {
@@ -21,8 +21,8 @@ const RenderCurrentStage = () => {
             return <ImageInputC />
         case 'Confirm':
             return <ConfirmInputC />
-        case 'Upload':
-            return <UploadC />
+        case 'Compress':
+            return <CompressC />
         case 'Output':
             return <OutputC />
     }

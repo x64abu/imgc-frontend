@@ -1,14 +1,14 @@
 import ImageInfoC from "./ImageInfo";
-import UploadProgressC from "./UploadProgress";
+import CompressionProgressC from "./CompressionProgress";
 
-const UploadC = () => {
+const CompressC = () => {
     return (
         <>
             <span className="mt-1"></span>
             <ImageInfoC />
-            <UploadProgressC />
+            <CompressionProgressC />
         </>
     );
 }
 
-export default UploadC;
+export default CompressC;
