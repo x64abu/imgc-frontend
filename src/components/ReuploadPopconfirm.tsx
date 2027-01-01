@@ -18,8 +18,8 @@ const ReuploadPopconfirmC = () => {
         }}
       >
         <Popconfirm
-          title="Upload Failed!"
-          description="Do you want to upload it again?"
+          title="Compression Failed!"
+          description="Do you want to try compressing it again?"
           onConfirm={() => { dispatch(setIsFailed(false)) }}
           okText="Yes"
           cancelText="No"
