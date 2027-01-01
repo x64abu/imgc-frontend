@@ -1,48 +1,59 @@
 import { Spin } from "antd";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import type { ImageState } from "../redux/image-reducer";
 import compressImage from "../utils/image-compressor";
 import {
+    setCompressionResult,
     setCurrentStage,
+    setErrorMessage,
     setIsFailed,
+    setOutputDimensions,
     setOutputSize,
     setOutputURL,
 } from "../redux/image-reducer";
 import ReuploadPopconfirmC from "./ReuploadPopconfirm";
 
-
 const CompressionProgressC = () => {
-    const { imageURL, qualityValue, isFailed } = useSelector((state: any) => state.image)
-    const dispatch = useDispatch()
+    const image = useSelector((state: { image: ImageState }) => state.image);
+    const dispatch = useDispatch();
 
     useEffect(() => {
-        if (isFailed || !imageURL) return;
+        if (image.isFailed || !image.imageURL) return;
 
         let cancelled = false;
-
-        compressImage(imageURL, qualityValue)
-            .then((blob) => {
+        compressImage(image.imageURL, image.imageWidth, image.imageHeight, image)
+            .then((result) => {
                 if (cancelled) return;
-                const outputURL = URL.createObjectURL(blob);
+                const outputURL = URL.createObjectURL(result.blob);
+                if (image.outputURL) URL.revokeObjectURL(image.outputURL);
                 dispatch(setOutputURL(outputURL));
-                dispatch(setOutputSize(blob.size));
+                dispatch(setOutputSize(result.blob.size));
+                dispatch(setOutputDimensions({ width: result.width, height: result.height }));
+                dispatch(setCompressionResult({
+                    achievedQuality: result.quality,
+                    targetMet: result.targetMet,
+                    resizedForTarget: result.resizedForTarget,
+                }));
                 dispatch(setCurrentStage("Output"));
             })
-            .catch(() => {
-                if (!cancelled) dispatch(setIsFailed(true));
+            .catch((error: unknown) => {
+                if (cancelled) return;
+                dispatch(setErrorMessage(error instanceof Error ? error.message : "Image processing failed."));
+                dispatch(setIsFailed(true));
             });
 
         return () => {
             cancelled = true;
         };
-    }, [dispatch, imageURL, isFailed, qualityValue])
+    }, [dispatch, image]);
 
-    return isFailed
+    return image.isFailed
         ? <ReuploadPopconfirmC />
-        : <div className="mt-2 flex flex-col items-center gap-2">
+        : <div className="flex flex-col items-center gap-3 py-4">
             <Spin size="large" />
-            <span className="text-sm text-gray-500 dark:text-[#b3b3b3]">Compressing</span>
+            <span className="text-sm text-gray-500 dark:text-[#b3b3b3]">Processing locally in your browser…</span>
         </div>;
-}
+};
 
 export default CompressionProgressC;

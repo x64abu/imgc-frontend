@@ -1,13 +1,13 @@
-function newInputHandler(
-    dispatch: any,
-    setCurrentStage: any,
-    inputURL: any,
-    outputURL: any
+import { resetImage } from "../redux/image-reducer";
 
+function newInputHandler(
+    dispatch: (action: ReturnType<typeof resetImage>) => unknown,
+    inputURL: string | null,
+    outputURL: string | null
 ) {
-    dispatch(setCurrentStage('Input'));
-    URL.revokeObjectURL(inputURL);
-    URL.revokeObjectURL(outputURL);
+    if (inputURL) URL.revokeObjectURL(inputURL);
+    if (outputURL) URL.revokeObjectURL(outputURL);
+    dispatch(resetImage());
 }
 
 export default newInputHandler;

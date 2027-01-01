@@ -1,10 +1,22 @@
-import { useDispatch } from "react-redux";
-import { setCurrentStage } from "../redux/image-reducer";
+import { useDispatch, useSelector } from "react-redux";
+import type { ImageState } from "../redux/image-reducer";
+import { resetImage, setCurrentStage, setErrorMessage, setIsFailed } from "../redux/image-reducer";
 import { Button, ConfigProvider } from "antd";
 import { CloseOutlined, FileZipOutlined } from "@ant-design/icons";
 
 const ConfirmButtonsC = () => {
-    const dispatch = useDispatch()
+    const dispatch = useDispatch();
+    const { imageURL, outputURL } = useSelector((state: { image: ImageState }) => state.image);
+    const cancel = () => {
+        if (imageURL) URL.revokeObjectURL(imageURL);
+        if (outputURL) URL.revokeObjectURL(outputURL);
+        dispatch(resetImage());
+    };
+    const startCompression = () => {
+        dispatch(setErrorMessage(""));
+        dispatch(setIsFailed(false));
+        dispatch(setCurrentStage("Compress"));
+    };
     return (
         <>
             <div className="flex mt-2">
@@ -18,10 +30,10 @@ const ConfirmButtonsC = () => {
                         }
                     }
                 }}>
-                    <Button type="primary" icon={<FileZipOutlined />} className="mr-[10px]" onClick={() => dispatch(setCurrentStage('Compress'))}>
+                    <Button type="primary" icon={<FileZipOutlined />} className="mr-[10px]" onClick={startCompression}>
                         Compress
                     </Button>
-                    <Button type="primary" icon={<CloseOutlined />} onClick={() => dispatch(setCurrentStage('Input'))}>
+                    <Button type="primary" icon={<CloseOutlined />} onClick={cancel}>
                         Cancel
                     </Button>
 
