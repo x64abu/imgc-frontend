@@ -19,7 +19,7 @@ const ConfirmButtonsC = () => {
     };
     return (
         <>
-            <div className="flex mt-2">
+            <div className="mt-4 flex w-full justify-center gap-2">
                 <ConfigProvider theme={{
                     components: {
                         Button: {
@@ -30,7 +30,7 @@ const ConfirmButtonsC = () => {
                         }
                     }
                 }}>
-                    <Button type="primary" icon={<FileZipOutlined />} className="mr-[10px]" onClick={startCompression}>
+                    <Button type="primary" icon={<FileZipOutlined />} onClick={startCompression}>
                         Compress
                     </Button>
                     <Button type="primary" icon={<CloseOutlined />} onClick={cancel}>

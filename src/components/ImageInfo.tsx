@@ -25,9 +25,9 @@ const ImageInfoC = () => {
                 {imageName} · {imageWidth} × {imageHeight}
             </p>
             {currentStage === "Output" ? (
-                <div className="flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center text-xs text-gray-600 dark:text-[#b3b3b3]">
-                    <p>Original: {prettyBytes(imageSize)} · {imageWidth} × {imageHeight}</p>
-                    <p>Processed: {prettyBytes(outputSize)} · {outputWidth} × {outputHeight}</p>
+                <div className="mx-auto grid w-full max-w-3xl grid-cols-1 justify-items-center gap-x-4 gap-y-2 text-center text-xs text-gray-600 dark:text-[#b3b3b3] sm:grid-cols-3">
+                    <p className="max-w-full">Original: {prettyBytes(imageSize)} · {imageWidth} × {imageHeight}</p>
+                    <p className="max-w-full">Processed: {prettyBytes(outputSize)} · {outputWidth} × {outputHeight}</p>
                     <p className={reduction >= 0 ? "text-green-700 dark:text-green-400" : "text-amber-700 dark:text-amber-400"}>
                         {reduction >= 0 ? `${reduction.toFixed(1)}% smaller` : `${Math.abs(reduction).toFixed(1)}% larger`}
                     </p>
