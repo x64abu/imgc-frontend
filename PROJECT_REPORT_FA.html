@@ -3,56 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="گزارش فارسی معماری، اجزا و توابع مهم پروژه IMGC">
-  <title>گزارش فنی پروژه IMGC</title>
+  <meta name="description" content="گزارش دانشگاهی پروژه IMGC؛ ابزار محلی فشرده‌سازی، تبدیل و مقایسهٔ تصویر در مرورگر">
+  <meta name="theme-color" content="#f3f6fa">
+  <title>گزارش دانشگاهی پروژهٔ IMGC</title>
   <style>
     :root {
       color-scheme: light;
       font-family: Tahoma, "Segoe UI", sans-serif;
-      color: #1f2937;
-      background: #f3f6fa;
-      line-height: 1.95;
+      color: #1e293b;
+      background: #edf2f7;
+      line-height: 2;
       font-size: 16px;
+      scroll-behavior: smooth;
     }
 
     * { box-sizing: border-box; }
-
-    body { margin: 0; padding: 32px 18px; }
-
+    body { margin: 0; padding: 30px 16px; }
     main {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 40px clamp(20px, 5vw, 64px);
+      padding: 48px clamp(20px, 6vw, 76px);
       background: #fff;
-      border: 1px solid #e5eaf0;
+      border: 1px solid #dce4ee;
       border-radius: 18px;
-      box-shadow: 0 12px 40px #1f293710;
+      box-shadow: 0 18px 55px #0f172a12;
     }
-
-    h1, h2, h3 { line-height: 1.55; color: #172554; }
-    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.5rem); }
-    h2 { margin-top: 2.4em; padding-bottom: .35em; border-bottom: 1px solid #e5eaf0; }
-    h3 { margin-top: 1.8em; }
-    p, li { max-width: 82ch; }
-    a { color: #2563eb; }
+    header { padding: 24px 0 30px; border-bottom: 3px solid #2563eb; }
+    h1, h2, h3 { color: #172554; line-height: 1.65; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); }
+    h2 {
+      margin-top: 2.5em;
+      padding-bottom: .35em;
+      border-bottom: 1px solid #dbe3ee;
+      font-size: 1.55rem;
+      break-after: avoid;
+    }
+    h3 { margin-top: 1.7em; font-size: 1.15rem; break-after: avoid; }
+    p, li { max-width: 84ch; }
+    a { color: #1d4ed8; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #1e40af; }
+    .eyebrow { margin: 0 0 8px; color: #2563eb; font-weight: 700; letter-spacing: .02em; }
+    .lead { max-width: 75ch; color: #475569; font-size: 1.1rem; }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 22px;
+      margin: 26px 0 0;
+      padding: 18px 22px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+    }
+    .meta p { margin: 0; }
     nav {
       margin: 28px 0;
       padding: 18px 24px;
       background: #f8fafc;
-      border: 1px solid #e5eaf0;
+      border: 1px solid #e2e8f0;
       border-radius: 12px;
     }
     nav strong { color: #172554; }
-    nav ul { columns: 2; margin-bottom: 0; }
+    nav ol { columns: 2; margin-bottom: 0; }
     li { padding-inline-start: 4px; }
     li + li { margin-top: 5px; }
-
-    code, pre {
-      direction: ltr;
-      text-align: left;
-      unicode-bidi: isolate;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-    }
+    code, pre, .ltr { direction: ltr; text-align: left; unicode-bidi: isolate; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
     code {
       display: inline-block;
       padding: 0 .35em;
@@ -68,10 +83,9 @@
       background: #111827;
       border-radius: 10px;
       line-height: 1.7;
+      white-space: pre;
     }
     pre code { padding: 0; color: inherit; background: transparent; }
-
-    .lead { color: #475569; font-size: 1.08rem; }
     .note {
       margin: 22px 0;
       padding: 14px 18px;
@@ -79,64 +93,151 @@
       border-right: 4px solid #3b82f6;
       border-radius: 8px;
     }
+    .warning { background: #fff7ed; border-color: #f97316; }
     .table-wrap { overflow-x: auto; margin: 18px 0; }
-    table { width: 100%; border-collapse: collapse; min-width: 620px; }
-    th, td { padding: 11px 14px; border: 1px solid #e2e8f0; text-align: right; vertical-align: top; }
+    table { width: 100%; border-collapse: collapse; min-width: 650px; }
+    th, td {
+      padding: 11px 14px;
+      border: 1px solid #dbe3ee;
+      text-align: right;
+      vertical-align: top;
+    }
     th { color: #172554; background: #f1f5f9; }
-    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5eaf0; color: #64748b; }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 22px 0;
+    }
+    .flow div {
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+    }
+    .flow strong { display: block; color: #1d4ed8; }
+    figure { margin: 24px auto; text-align: center; }
+    figure img { display: block; width: min(100%, 760px); height: auto; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 10px; }
+    figcaption { margin-top: 8px; color: #64748b; font-size: .9rem; }
+    footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid #dbe3ee; color: #64748b; }
+    footer p { margin: 4px 0; }
 
-    @media (max-width: 640px) {
-      body { padding: 12px 8px; }
+    @media (max-width: 680px) {
+      body { padding: 10px 6px; }
       main { padding: 24px 18px; border-radius: 12px; }
-      nav ul { columns: 1; }
+      nav ol { columns: 1; }
+      .meta { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media print {
+      :root { background: #fff; font-size: 11pt; }
+      body { padding: 0; }
+      main { max-width: none; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+      nav a { color: inherit; text-decoration: none; }
+      a { color: inherit; }
+      h2 { break-before: auto; }
+      tr, figure, .note, .flow { break-inside: avoid; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <h1>گزارش فنی پروژه IMGC</h1>
-      <p class="lead">شرح ساختار، گردش کار، اجزای رابط کاربری و توابع مهم ابزار فشرده‌سازی تصویر در مرورگر</p>
+      <p class="eyebrow">گزارش پروژهٔ دانشگاهی · مهندسی نرم‌افزار و فناوری وب</p>
+      <h1>IMGC</h1>
+      <p class="lead">طراحی و پیاده‌سازی ابزار مرورگری برای فشرده‌سازی، تبدیل قالب، تغییر اندازه و مقایسهٔ تصویر</p>
+      <div class="meta" aria-label="مشخصات ارائه">
+        <p><strong>نام دانشجو:</strong> …………………………………</p>
+        <p><strong>شماره دانشجویی:</strong> …………………………………</p>
+        <p><strong>نام درس:</strong> …………………………………</p>
+        <p><strong>نام استاد:</strong> …………………………………</p>
+        <p><strong>دانشگاه / دانشکده:</strong> …………………………………</p>
+        <p><strong>تاریخ ارائه:</strong> …………………………………</p>
+      </div>
     </header>
 
-    <nav aria-label="فهرست گزارش">
+    <nav aria-label="فهرست مطالب">
       <strong>فهرست مطالب</strong>
-      <ul>
-        <li><a href="#overview">معرفی پروژه</a></li>
+      <ol>
+        <li><a href="#abstract">چکیده</a></li>
+        <li><a href="#problem">تعریف مسئله و اهداف</a></li>
+        <li><a href="#features">قابلیت‌ها و نیازمندی‌ها</a></li>
         <li><a href="#technology">فناوری‌ها</a></li>
-        <li><a href="#structure">ساختار فایل‌ها</a></li>
-        <li><a href="#components">اجزای رابط کاربری</a></li>
-        <li><a href="#state">مدیریت وضعیت</a></li>
-        <li><a href="#functions">توابع مهم</a></li>
-        <li><a href="#workflow">جریان کاری</a></li>
-        <li><a href="#run">اجرای پروژه</a></li>
-        <li><a href="#privacy">حریم خصوصی و ملاحظات</a></li>
-      </ul>
+        <li><a href="#architecture">معماری و ساختار</a></li>
+        <li><a href="#algorithm">منطق پردازش تصویر</a></li>
+        <li><a href="#workflow">جریان کاربر</a></li>
+        <li><a href="#privacy">حریم خصوصی و مدیریت منابع</a></li>
+        <li><a href="#validation">اعتبارسنجی و محدودیت‌ها</a></li>
+        <li><a href="#run">راهنمای اجرا</a></li>
+        <li><a href="#conclusion">جمع‌بندی</a></li>
+      </ol>
     </nav>
 
-    <section id="overview">
-      <h2>معرفی پروژه</h2>
-      <p>IMGC یک برنامهٔ تک‌صفحه‌ای برای انتخاب و فشرده‌سازی تصویر در مرورگر است. رابط کاربری با React و TypeScript ساخته شده و برای کنترل کیفیت تصویر، نمایش پیشرفت، پیش‌نمایش خروجی و دریافت فایل فشرده‌شده امکاناتی دارد. پردازش تصویر در همان مرورگر کاربر انجام می‌شود؛ پروژه در پیاده‌سازی فعلی سرور، API، پایگاه داده یا فرایند بارگذاری تصویر به سرویس بیرونی ندارد.</p>
-      <p>فرایند اصلی چهار مرحله دارد: انتخاب تصویر، تأیید تنظیم کیفیت، فشرده‌سازی و مشاهده یا دریافت خروجی.</p>
+    <section id="abstract">
+      <h2>۱. چکیده</h2>
+      <p>IMGC یک برنامهٔ تک‌صفحه‌ای برای پردازش تصویر در سمت کاربر است. کاربر می‌تواند تصویر را به JPEG، PNG، WebP یا AVIF تبدیل کند، کیفیت رمزگذاری را در قالب‌های پشتیبانی‌شده تنظیم کند، ابعاد را تغییر دهد و خروجی را با تصویر اصلی مقایسه کند. در حالت هدف‌گذاری حجم، برنامه کیفیت و در صورت اجازهٔ کاربر ابعاد را تغییر می‌دهد و حجم واقعی فایل خروجی را اندازه‌گیری می‌کند.</p>
+      <p>برنامه با React و TypeScript پیاده‌سازی شده است و پردازش تصویر را با APIهای استاندارد مرورگر، از جمله Canvas و Blob، انجام می‌دهد. معماری فاقد backend، پایگاه داده و حساب کاربری است؛ فایل برای پردازش به سرویس بیرونی ارسال نمی‌شود.</p>
+      <aside class="note"><strong>کلیدواژه‌ها:</strong> پردازش سمت کاربر، فشرده‌سازی تصویر، Canvas API، React، TypeScript، حریم خصوصی، رابط واکنش‌گرا</aside>
+    </section>
+
+    <section id="problem">
+      <h2>۲. تعریف مسئله و اهداف</h2>
+      <p>تصاویر با وضوح بالا می‌توانند فضای ذخیره‌سازی و پهنای باند قابل‌توجهی مصرف کنند. کاربران برای استفاده در وب یا ارسال فایل به کنترل کیفیت، انتخاب قالب و گاهی محدودکردن حجم نیاز دارند؛ در عین حال، تبدیل تصویر ممکن است شفافیت یا جزئیات را تغییر دهد. ابزارهای مبتنی بر بارگذاری سرور نیز مستلزم ارسال فایل شخصی به یک سرویس دیگر هستند.</p>
+      <h3>اهداف پروژه</h3>
+      <ul>
+        <li>فراهم‌کردن کنترل قابل‌فهم بر قالب، کیفیت و ابعاد تصویر.</li>
+        <li>امکان تعیین سقف حجم با سنجش حجم واقعی خروجی، نه صرفاً برآورد.</li>
+        <li>نمایش تفاوت تصویر اصلی و پردازش‌شده پیش از دریافت.</li>
+        <li>انجام پردازش داخل مرورگر و پرهیز از ارسال فایل به سرور.</li>
+        <li>ارائهٔ رابط واکنش‌گرا با پشتیبانی از پوستهٔ روشن و تاریک.</li>
+      </ul>
+      <h3>دامنهٔ پروژه</h3>
+      <p>این پروژه برای پردازش یک تصویر در هر نوبت طراحی شده است. خروجی از Canvas مرورگر ساخته می‌شود و فرادادهٔ فایل اصلی تضمین‌شده نیست. قابلیت‌هایی مانند پردازش دسته‌ای، ذخیره‌سازی ابری و مدیریت کاربران در دامنهٔ نسخهٔ فعلی قرار ندارند.</p>
+    </section>
+
+    <section id="features">
+      <h2>۳. قابلیت‌ها و نیازمندی‌ها</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>قابلیت</th><th>رفتار پیاده‌سازی‌شده</th><th>ملاحظه</th></tr></thead>
+          <tbody>
+            <tr><td>فشرده‌سازی</td><td>تنظیم کیفیت بین ۱ تا ۹۵ برای JPEG، WebP و AVIF؛ اندازه و درصد تغییر حجم در خروجی نشان داده می‌شود.</td><td>PNG از Canvas به‌صورت lossless صادر می‌شود و تنظیم کیفیت برای آن مؤثر نیست.</td></tr>
+            <tr><td>تبدیل قالب</td><td>خروجی JPEG، PNG، WebP یا AVIF با پسوند مناسب و تطبیق MIME مورد انتظار با MIME واقعی Blob.</td><td>قابلیت رمزگذاری قالب‌ها به مرورگر وابسته است؛ قالب پشتیبانی‌نشده با پیام خطا گزارش می‌شود.</td></tr>
+            <tr><td>شفافیت</td><td>قالب‌های PNG، WebP و AVIF امکان حفظ شفافیت دارند.</td><td>در خروجی JPEG، زمینهٔ تصویر سفید می‌شود.</td></tr>
+            <tr><td>تغییر اندازه</td><td>ابعاد اصلی، عرض و ارتفاع سفارشی با امکان قفل نسبت تصویر، یا درصد مقیاس‌دهی.</td><td>ابعاد ورودی Canvas به سقف محافظتی ۱۶۳۸۴ پیکسل محدود شده‌اند.</td></tr>
+            <tr><td>مقایسهٔ قبل و بعد</td><td>خط عمودی روی تصویر با کشیدن اشاره‌گر حرکت می‌کند؛ کلیدهای جهت‌دار و Home/End نیز قابل استفاده‌اند.</td><td>موقعیت اولیهٔ خط در وسط تصویر است.</td></tr>
+            <tr><td>هدف حجم</td><td>تعیین حداکثر حجم برحسب KB یا MB، جست‌وجوی کیفیت و بررسی اندازهٔ واقعی فایل.</td><td>کوچک‌سازی ابعاد اختیاری است؛ اگر هدف دست‌یافتنی نباشد، نتیجه اعلام می‌شود.</td></tr>
+            <tr><td>تجربهٔ کاربری</td><td>نمایش حالت پردازش و خطا، تلاش مجدد، دکمهٔ دریافت و پشتیبانی از پوستهٔ روشن/تاریک.</td><td>زمان پردازش تابع ابعاد تصویر و توان دستگاه کاربر است.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section id="technology">
-      <h2>فناوری‌ها و وابستگی‌ها</h2>
-      <ul>
-        <li><strong>React 18 و React DOM:</strong> ساخت رابط و رندر برنامه در مرورگر.</li>
-        <li><strong>TypeScript:</strong> نوشتن کد تایپ‌شده و بررسی آن هنگام ساخت.</li>
-        <li><strong>Vite:</strong> سرور توسعه و بسته‌بندی نسخهٔ نهایی.</li>
-        <li><strong>Redux Toolkit و React Redux:</strong> نگه‌داری وضعیت مشترک تصویر و تنظیمات.</li>
-        <li><strong>Ant Design و آیکون‌های آن:</strong> دکمه‌ها، ورودی عددی، نوار لغزنده، نشانگر انتظار، پیش‌نمایش و تأییدهای تعاملی.</li>
-        <li><strong>Tailwind CSS:</strong> کلاس‌های کمکی چیدمان و ظاهر، همراه با CSS اختصاصی.</li>
-        <li><strong>PostCSS و Autoprefixer:</strong> پردازش CSS و افزودن پیشوندهای سازگاری.</li>
-        <li><strong>pretty-bytes:</strong> نمایش اندازهٔ فایل با واحدهای خواناتر.</li>
-      </ul>
-      <p>وابستگی‌ها و فرمان‌ها در <code>package.json</code> و نسخه‌های دقیق نصب‌شده در <code>package-lock.json</code> ثبت می‌شوند.</p>
+      <h2>۴. فناوری‌ها و ابزارها</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>فناوری</th><th>نقش در پروژه</th></tr></thead>
+          <tbody>
+            <tr><td>React 18 و React DOM</td><td>ساخت رابط مؤلفه‌محور و مدیریت چرخهٔ نمایش مراحل.</td></tr>
+            <tr><td>TypeScript</td><td>تعریف نوع داده‌ها و بررسی ایستای کد در فرایند ساخت.</td></tr>
+            <tr><td>Redux Toolkit و React Redux</td><td>نگه‌داری وضعیت مشترک تصویر، تنظیمات و مرحلهٔ برنامه.</td></tr>
+            <tr><td>Ant Design و آیکون‌ها</td><td>دکمه‌ها، نوار کیفیت، حالت انتظار، پیش‌نمایش و اجزای تعاملی.</td></tr>
+            <tr><td>Tailwind CSS و CSS</td><td>چیدمان واکنش‌گرا، حالت تاریک و سبک‌های اختصاصی.</td></tr>
+            <tr><td>Vite، PostCSS و Autoprefixer</td><td>سرور توسعه، پردازش سبک‌ها و ساخت خروجی تولیدی.</td></tr>
+            <tr><td>Web APIs</td><td><code>createImageBitmap</code>، Canvas، <code>toBlob</code>، <code>Blob</code> و URLهای موقت برای پردازش محلی.</td></tr>
+            <tr><td>pretty-bytes</td><td>نمایش اندازهٔ فایل در واحدهای خوانا.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>کتابخانهٔ اختصاصی فشرده‌سازی تصویر به پروژه افزوده نشده است؛ رمزگذاری به قابلیت‌های بومی مرورگر واگذار شده است.</p>
     </section>
 
-    <section id="structure">
-      <h2>ساختار پوشه‌ها و فایل‌ها</h2>
+    <section id="architecture">
+      <h2>۵. معماری و ساختار پروژه</h2>
+      <p>معماری در سه لایهٔ سبک نگه داشته شده است: مؤلفه‌های React برای نمایش و تعامل، Redux Toolkit برای وضعیت مشترک، و توابع کمکی برای پردازش تصویر و آزادسازی منابع. مرحلهٔ جاری در وضعیت برنامه تعیین می‌کند کدام صفحه نمایش داده شود.</p>
       <pre><code>.
 ├── index.html
 ├── src/
@@ -144,160 +245,135 @@
 │   ├── main.tsx
 │   ├── index.css
 │   ├── components/
+│   │   ├── ImageInput.tsx
+│   │   ├── ConfirmInput.tsx
+│   │   ├── CompressionProgress.tsx
+│   │   ├── BeforeAfterComparison.tsx
+│   │   ├── ImageInfo.tsx
+│   │   └── OutputButtons.tsx
 │   ├── redux/
+│   │   ├── image-reducer.ts
+│   │   ├── settings-reducer.ts
+│   │   └── store.ts
 │   └── utils/
+│       ├── image-compressor.ts
+│       └── new-input-handler.ts
 ├── package.json
 ├── package-lock.json
-├── vite.config.ts
-├── tsconfig.json
-├── tsconfig.node.json
-├── tailwind.config.js
-├── postcss.config.js
 ├── README.md
-├── LICENSE
-├── preview.png
-├── preview.mp4
-├── PROJECT_REPORT_FA.md
 └── PROJECT_REPORT_FA.html</code></pre>
-
-      <h3>ورودی و پوستهٔ برنامه</h3>
-      <ul>
-        <li><code>index.html</code>: سند پایه، عنصر <code>root</code>، عنوان صفحه، رنگ پس‌زمینه و پیش‌بارگذار را تعریف می‌کند. پیش از راه‌اندازی React، پوسته را از <code>localStorage</code> می‌خواند و در بازدید اول ترجیح رنگ سیستم‌عامل را در نظر می‌گیرد.</li>
-        <li><code>src/main.tsx</code>: فایل آغاز است؛ CSS سراسری را وارد می‌کند، فروشگاه Redux را با Provider در اختیار برنامه می‌گذارد و <code>App</code> را در حالت <code>StrictMode</code> رندر می‌کند. پس‌بارگذار را نیز پس از بارگذاری صفحه حذف می‌کند.</li>
-        <li><code>src/App.tsx</code>: پوستهٔ کلی را می‌سازد، حالت روشن یا تاریک Ant Design را تنظیم می‌کند و سربرگ، بخش اصلی و پابرگ را کنار هم می‌چیند. مقدار اولیهٔ حالت تاریک را از کلاس <code>body</code> با Redux همگام می‌کند.</li>
-        <li><code>src/index.css</code>: دستورهای Tailwind، گذارهای ظاهری و انیمیشن آیکون پوسته را تعریف می‌کند.</li>
-        <li><code>src/vite-env.d.ts</code>: نوع‌های محیط Vite را برای TypeScript در دسترس قرار می‌دهد.</li>
-      </ul>
-
-      <h3>پیکربندی، مستندات و رسانه</h3>
-      <ul>
-        <li><code>package.json</code> فراداده، وابستگی‌ها و فرمان‌های اجرایی را تعریف می‌کند؛ <code>package-lock.json</code> نسخه‌های نصب‌شده را تثبیت می‌کند.</li>
-        <li><code>vite.config.ts</code> افزونهٔ React را به Vite اضافه می‌کند.</li>
-        <li><code>tsconfig.json</code> و <code>tsconfig.node.json</code> تنظیمات TypeScript برنامه و پیکربندی Vite را مشخص می‌کنند؛ پیکربندی اصلی بررسی سخت‌گیرانه و JSX مبتنی بر React را فعال کرده است.</li>
-        <li><code>tailwind.config.js</code> فایل‌های HTML و کدهای <code>src</code> را برای کلاس‌های Tailwind بررسی می‌کند و حالت تاریک مبتنی بر کلاس را فعال می‌کند.</li>
-        <li><code>postcss.config.js</code> افزونه‌های Tailwind، Autoprefixer و اصلاح پیشوندهای CSS مربوط به Ant Design را تنظیم می‌کند.</li>
-        <li><code>README.md</code> معرفی کوتاه و نمونهٔ تصویری پروژه را دارد؛ <code>LICENSE</code> مجوز MIT را ثبت می‌کند.</li>
-        <li><code>preview.png</code> و <code>preview.mp4</code> رسانه‌های نمایشی پروژه هستند.</li>
-      </ul>
-    </section>
-
-    <section id="components">
-      <h2>اجزای رابط کاربری</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>فایل</th><th>مسئولیت</th></tr></thead>
+          <thead><tr><th>بخش</th><th>مسئولیت</th><th>نمونه</th></tr></thead>
           <tbody>
-            <tr><td><code>Main.tsx</code></td><td>بر اساس <code>currentStage</code> یکی از بخش‌های انتخاب، تأیید، فشرده‌سازی یا خروجی را نمایش می‌دهد.</td></tr>
-            <tr><td><code>ImageInput.tsx</code></td><td>ورودی PNG و JPEG را فراهم می‌کند؛ هنگام انتخاب، نشانی موقت، نام و اندازه را ذخیره می‌کند، ابعاد را می‌خواند و مرحله را به تأیید می‌برد.</td></tr>
-            <tr><td><code>ImageInfo.tsx</code></td><td>تصویر اولیه، نام، ابعاد و اندازه را نشان می‌دهد و در مرحلهٔ خروجی اندازهٔ فایل فشرده‌شده را نیز نمایش می‌دهد.</td></tr>
-            <tr><td><code>ConfirmInput.tsx</code></td><td>اطلاعات تصویر، کنترل کیفیت و دکمه‌های ادامه یا لغو را در مرحلهٔ تأیید کنار هم قرار می‌دهد.</td></tr>
-            <tr><td><code>ConfirmButtons.tsx</code></td><td>فشرده‌سازی را آغاز می‌کند یا کاربر را به انتخاب تصویر برمی‌گرداند.</td></tr>
-            <tr><td><code>RangeSlider.tsx</code></td><td>کنترل کیفیت با نوار لغزنده و ورودی عددی در بازهٔ ۱ تا ۹۵؛ مقدار آغازین ۶۰ است.</td></tr>
-            <tr><td><code>Compress.tsx</code></td><td>اطلاعات فایل و نشانگر عملیات فشرده‌سازی را نمایش می‌دهد.</td></tr>
-            <tr><td><code>CompressionProgress.tsx</code></td><td>پردازش را آغاز می‌کند، حالت انتظار را نشان می‌دهد، نتیجه را ثبت می‌کند و در صورت شکست کنترل تلاش دوباره را نمایش می‌دهد.</td></tr>
-            <tr><td><code>ReuploadPopconfirm.tsx</code></td><td>پیام شکست و تأیید تلاش دوباره را نمایش می‌دهد.</td></tr>
-            <tr><td><code>Output.tsx</code></td><td>اطلاعات فایل و کنترل‌های خروجی را نمایش می‌دهد.</td></tr>
-            <tr><td><code>OutputButtons.tsx</code></td><td>دریافت JPEG، بازکردن پیش‌نمایش و شروع کار با تصویر دیگر را فراهم می‌کند.</td></tr>
-            <tr><td><code>Header.tsx</code></td><td>عنوان «Image Tools» و کلید تغییر پوسته را نمایش می‌دهد؛ انتخاب را ذخیره می‌کند.</td></tr>
-            <tr><td><code>Footer.tsx</code></td><td>پابرگ و پیوند GitHub سازنده را نمایش می‌دهد.</td></tr>
-            <tr><td><code>ThemeIcons.tsx</code></td><td>آیکون‌های SVG خورشید و ماه برای پوسته‌های روشن و تاریک.</td></tr>
+            <tr><td>ورودی برنامه</td><td>ساخت پوسته، نصب Providerها، بارگذاری تنظیم پوسته.</td><td><code>index.html</code>، <code>main.tsx</code>، <code>App.tsx</code></td></tr>
+            <tr><td>اجزای رابط</td><td>انتخاب فایل، تنظیم، نمایش پیشرفت، مقایسه و دریافت خروجی.</td><td><code>ConfirmInput.tsx</code>، <code>Output.tsx</code></td></tr>
+            <tr><td>مدیریت وضعیت</td><td>مشخصات ورودی و خروجی، تنظیمات رمزگذاری و خطا.</td><td><code>image-reducer.ts</code></td></tr>
+            <tr><td>منطق دامنه</td><td>رسم، رمزگذاری، جست‌وجوی کیفیت و تغییر اندازه.</td><td><code>image-compressor.ts</code></td></tr>
+            <tr><td>پاک‌سازی منابع</td><td>آزادکردن URLهای موقت Blob هنگام شروع تصویر تازه.</td><td><code>new-input-handler.ts</code></td></tr>
           </tbody>
         </table>
       </div>
+      <h3>مدل وضعیت تصویر</h3>
+      <p>وضعیت تصویر شامل URL و نام فایل، اندازه و ابعاد ورودی، URL و اندازه و ابعاد خروجی، قالب، کیفیت، روش تغییر اندازه، ابعاد سفارشی، نسبت تصویر، تنظیم سقف حجم، نتیجهٔ دستیابی به هدف و پیام خطاست. وضعیت مرحله یکی از <code>Input</code>، <code>Confirm</code>، <code>Compress</code> یا <code>Output</code> است.</p>
     </section>
 
-    <section id="state">
-      <h2>مدیریت وضعیت و توابع کمکی</h2>
-      <ul>
-        <li><code>src/redux/store.ts</code>: فروشگاه Redux Toolkit را با دو شاخهٔ <code>image</code> و <code>settings</code> پیکربندی می‌کند.</li>
-        <li><code>image-reducer.ts</code>: نشانی‌های موقت ورودی و خروجی، نام و اندازهٔ فایل، عرض و ارتفاع، کیفیت آغازین ۶۰، مرحلهٔ فعلی و وضعیت شکست را نگه می‌دارد. اکشن‌های <code>setImageURL</code>، <code>setImageName</code>، <code>setImageSize</code>، <code>setImageWidth</code>، <code>setImageHeight</code>، <code>setCurrentStage</code>، <code>setOutputURL</code>، <code>setOutputSize</code>، <code>setQualityValue</code> و <code>setIsFailed</code> مقادیر مربوط را تغییر می‌دهند.</li>
-        <li><code>settings-reducer.ts</code>: مقدار <code>isDarkMode</code> را نگه می‌دارد؛ <code>setIsDarkMode</code> آن را تعیین و <code>toggleDarkMode</code> آن را معکوس می‌کند.</li>
-        <li><code>utils/image-compressor.ts</code>: تصویر را در Canvas رسم و به Blob از نوع JPEG تبدیل می‌کند؛ در صورت شکست، خطا برمی‌گرداند.</li>
-        <li><code>utils/new-input-handler.ts</code>: برنامه را به مرحلهٔ انتخاب بازمی‌گرداند و نشانی‌های موقت قبلی را آزاد می‌کند.</li>
-      </ul>
-    </section>
-
-    <section id="functions">
-      <h2>توضیح توابع و منطق‌های مهم</h2>
-      <h3>آغاز برنامه و نمایش مرحله</h3>
-      <ul>
-        <li><strong><code>createRoot(...).render(...)</code> در <code>main.tsx</code>:</strong> عنصر <code>root</code> صفحه را به نقطهٔ اتصال React تبدیل می‌کند. <code>Provider</code> فروشگاه Redux را به اجزای برنامه می‌رساند و <code>StrictMode</code> برنامه را دربرمی‌گیرد.</li>
-        <li><strong>شنوندهٔ <code>window.load</code>:</strong> پس از بارگذاری صفحه، با مکث کوتاه پیش‌بارگذار را از DOM حذف می‌کند.</li>
-        <li><strong><code>App</code>:</strong> در اثر جانبی آغازین خود کلاس <code>body</code> را می‌خواند و با <code>setIsDarkMode</code> به Redux انتقال می‌دهد؛ سپس وضعیت پوسته را برای Ant Design و کلاس‌های Tailwind به کار می‌برد.</li>
-        <li><strong><code>RenderCurrentStage</code> در <code>Main.tsx</code>:</strong> مقدار <code>currentStage</code> را می‌خواند و با <code>switch</code> جزء مربوط به مرحلهٔ جاری را برمی‌گرداند.</li>
-      </ul>
-
-      <h3>انتخاب تصویر و تنظیمات</h3>
-      <ul>
-        <li><strong><code>storeImageInfo</code> در <code>ImageInput.tsx</code>:</strong> رویداد تغییر فایل را دریافت می‌کند، برای فایل نشانی موقت <code>blob:</code> می‌سازد، نام و اندازه و نشانی را در Redux می‌نویسد و شکست قبلی را پاک می‌کند. مرحله بلافاصله به <code>Confirm</code> می‌رود؛ عرض و ارتفاع جداگانه پس از آماده‌شدن تصویر ثبت می‌شوند.</li>
-        <li><strong><code>setQuality</code> در <code>RangeSlider.tsx</code>:</strong> مقدار تازهٔ Slider یا InputNumber را با <code>setQualityValue</code> ذخیره می‌کند تا دو کنترل همگام بمانند.</li>
-        <li><strong><code>handleTheme</code> در <code>Header.tsx</code>:</strong> حالت پوسته را در Redux معکوس می‌کند، مقدار تازه را در <code>localStorage</code> می‌نویسد و کلاس پس‌زمینهٔ صفحه را تغییر می‌دهد.</li>
-      </ul>
-
-      <h3>فشرده‌سازی و مدیریت شکست</h3>
-      <ul>
-        <li><strong>اثر جانبی <code>useEffect</code> در <code>CompressionProgress.tsx</code>:</strong> اگر تصویر موجود و پردازش شکست‌نخورده باشد، <code>compressImage(imageURL, qualityValue)</code> را اجرا می‌کند. در موفقیت Blob خروجی را به نشانی موقت تبدیل می‌کند، نشانی و اندازه را ثبت و مرحله را به <code>Output</code> می‌برد. در شکست، <code>isFailed</code> را فعال می‌کند. پرچم لغو مانع ثبت نتیجهٔ منسوخ پس از خروج از مؤلفه می‌شود.</li>
-        <li><strong><code>compressImage(imageURL, qualityValue)</code>:</strong> تصویر را با <code>fetch</code> می‌خواند و پاسخ ناموفق را خطا می‌داند؛ Blob را به <code>ImageBitmap</code> تبدیل می‌کند، Canvas هم‌اندازه می‌سازد و تصویر را روی آن رسم می‌کند. سپس <code>canvas.toBlob</code> را با نوع <code>image/jpeg</code> و کیفیت محدودشده به ۰٫۰۱ تا ۰٫۹۵ فراخوانی می‌کند. در پایان، <code>ImageBitmap</code> را می‌بندد.</li>
-        <li><strong>تلاش دوباره در <code>ReuploadPopconfirm.tsx</code>:</strong> تأیید کاربر با <code>setIsFailed(false)</code> پرچم خطا را پاک می‌کند؛ تغییر این مقدار باعث اجرای دوبارهٔ اثر جانبی فشرده‌سازی می‌شود.</li>
-      </ul>
-
-      <h3>خروجی و آزادسازی منابع</h3>
-      <ul>
-        <li><strong>رویدادهای <code>OutputButtons.tsx</code>:</strong> پیوند دانلود از <code>outputURL</code> استفاده می‌کند، نام را با <code>compressed-</code> آغاز می‌کند و پسوند فایل‌های دارای پسوند را به <code>.jpg</code> تغییر می‌دهد. دکمهٔ پیش‌نمایش مقدار محلی <code>visiblePreview</code> را فعال می‌کند. دکمهٔ شروع دوباره، <code>newInputHandler</code> را اجرا می‌کند.</li>
-        <li><strong><code>newInputHandler(dispatch, setCurrentStage, inputURL, outputURL)</code>:</strong> مرحله را به <code>Input</code> برمی‌گرداند و نشانی‌های موقت ورودی و خروجی را با <code>URL.revokeObjectURL</code> آزاد می‌کند.</li>
-      </ul>
+    <section id="algorithm">
+      <h2>۶. منطق پردازش و الگوریتم‌ها</h2>
+      <h3>۶.۱. رمزگذاری پایه</h3>
+      <ol>
+        <li>فایل انتخابی با <code>createImageBitmap</code> رمزگشایی می‌شود.</li>
+        <li>Canvas با ابعاد موردنیاز ساخته می‌شود و تصویر در آن رسم می‌گردد.</li>
+        <li>برای JPEG، پیش از رسم تصویر یک زمینهٔ سفید رسم می‌شود تا شفافیت به رنگ سفید تبدیل شود.</li>
+        <li>با <code>canvas.toBlob</code> Blob خروجی درخواست می‌شود.</li>
+        <li>نوع MIME Blob با قالب درخواستی مقایسه می‌شود؛ ناسازگاری یا نبود پشتیبانی به‌صورت خطا گزارش می‌شود.</li>
+        <li>منبع <code>ImageBitmap</code> در بلوک <code>finally</code> بسته می‌شود.</li>
+      </ol>
+      <h3>۶.۲. کیفیت و سقف حجم</h3>
+      <p>در حالت سقف حجم، اندازهٔ هدف به بایت تبدیل می‌شود. برای قالب‌های دارای کنترل کیفیت، خروجی در کمترین کیفیت بررسی می‌شود؛ اگر زیر سقف باشد، کیفیت بالاتر نیز آزموده می‌شود. در حالت عبور از سقف در کیفیت بالا، جست‌وجوی دودویی با حداکثر ۹ گام کیفیت مناسبی را در بازهٔ ۱ تا ۹۵ می‌یابد.</p>
+      <p>اگر کوچک‌سازی ابعاد فعال باشد، در صورت عبور از سقف، ابعاد در حداکثر ۱۲ تلاش کاهش می‌یابد و رمزگذاری تکرار می‌شود. پس از هر رمزگذاری، اندازهٔ واقعی Blob سنجیده می‌شود. الگوریتم به‌دلیل محدودبودن تعداد تلاش‌ها و تفاوت رمزگذارهای مرورگر تضمین نمی‌کند که بهترین کیفیت نظری را پیدا کند؛ اما نتیجهٔ نهایی از نظر رسیدن یا نرسیدن به حجم هدف اندازه‌گیری و گزارش می‌شود.</p>
+      <h3>۶.۳. قالب‌های بدون کنترل کیفیت</h3>
+      <p>Canvas برای PNG از پارامتر کیفیت چشم‌پوشی می‌کند؛ بنابراین این قالب در این برنامه lossless است و کم‌کردن حجم آن عمدتاً با کوچک‌کردن ابعاد ممکن است. WebP و AVIF نیز فقط در صورتی صادر می‌شوند که رمزگذار مرورگر آن‌ها را پشتیبانی کند. پسوند دانلود از قالب انتخاب‌شده گرفته می‌شود.</p>
     </section>
 
     <section id="workflow">
-      <h2>جریان کاری برنامه</h2>
+      <h2>۷. جریان کاربر</h2>
+      <div class="flow" aria-label="مراحل برنامه">
+        <div><strong>۱ · انتخاب</strong>خواندن تصویر محلی</div>
+        <div><strong>۲ · تنظیم</strong>قالب، کیفیت، ابعاد و حجم</div>
+        <div><strong>۳ · پردازش</strong>Canvas و رمزگذاری در مرورگر</div>
+        <div><strong>۴ · نتیجه</strong>مقایسه، آمار و دریافت</div>
+      </div>
       <ol>
-        <li>مرورگر <code>index.html</code> را بارگذاری می‌کند؛ پس‌زمینه و پیش‌بارگذار آماده می‌شوند.</li>
-        <li><code>main.tsx</code> فروشگاه Redux را فراهم می‌کند و <code>App.tsx</code> پوسته را رندر می‌کند.</li>
-        <li>کاربر در مرحلهٔ <code>Input</code> تصویر PNG یا JPEG انتخاب می‌کند. نشانی موقت، نام، اندازه و ابعاد تصویر نگه‌داری می‌شوند.</li>
-        <li>در <code>Confirm</code>، کاربر تصویر را بررسی و کیفیت را از ۱ تا ۹۵ تنظیم می‌کند؛ سپس ادامه می‌دهد یا لغو می‌کند.</li>
-        <li>در <code>Compress</code>، تصویر در مرورگر به Canvas رسم و به Blob از نوع JPEG تبدیل می‌شود.</li>
-        <li>در موفقیت، نشانی و اندازهٔ خروجی ثبت و مرحله به <code>Output</code> می‌رود؛ در شکست امکان تلاش دوباره نمایش داده می‌شود.</li>
-        <li>کاربر فایل را دریافت، پیش‌نمایش را باز یا با تصویر دیگری شروع می‌کند. هنگام شروع دوباره از خروجی، نشانی‌های موقت قبلی آزاد می‌شوند.</li>
+        <li>در مرحلهٔ انتخاب، نوع MIME فایل به JPEG، PNG، WebP یا AVIF محدود است. ابعاد با API مرورگر خوانده می‌شود و URL موقت برای نمایش تصویر ساخته می‌شود.</li>
+        <li>در مرحلهٔ تنظیم، کاربر قالب خروجی، کیفیت (در صورت کاربرد)، شیوهٔ تغییر اندازه و گزینه‌های سقف حجم را تعیین می‌کند.</li>
+        <li>هنگام پردازش، رابط وضعیت انتظار را نشان می‌دهد. نتیجهٔ عملیات ناموفق با پیام خطا و گزینهٔ تلاش دوباره ارائه می‌شود.</li>
+        <li>در مرحلهٔ خروجی، خط روی تصویر برای مقایسهٔ قبل و بعد با اشاره‌گر قابل حرکت است؛ کلیدهای چپ/راست، Home و End نیز موقعیت را تغییر می‌دهند.</li>
+        <li>مشخصات و نام فایل خروجی بر اساس قالب انتخابی ساخته می‌شود. شروع کار جدید، URLهای موقت قبلی را آزاد می‌کند.</li>
       </ol>
     </section>
 
+    <section id="privacy">
+      <h2>۸. حریم خصوصی، امنیت و مدیریت منابع</h2>
+      <ul>
+        <li><strong>پردازش محلی:</strong> فایل از ورودی محلی و URLهای <code>blob:</code> خوانده می‌شود؛ مسیر ارسال تصویر به سرور در برنامه وجود ندارد.</li>
+        <li><strong>بدون ذخیره‌سازی تصویری:</strong> پایگاه داده، حساب کاربری یا ذخیره‌سازی ابری در معماری پروژه تعریف نشده است. انتخاب پوسته در <code>localStorage</code> مرورگر نگه‌داری می‌شود.</li>
+        <li><strong>آزادسازی منابع:</strong> <code>ImageBitmap.close()</code> و <code>URL.revokeObjectURL()</code> برای جلوگیری از نگه‌داشتن منابع موقت استفاده می‌شوند.</li>
+        <li><strong>اعتبارسنجی خروجی:</strong> قالب MIME واقعی بررسی می‌شود تا فایل با پسوند نادرست به کاربر تحویل نشود.</li>
+        <li><strong>فراداده:</strong> بازرمزگذاری از Canvas ممکن است فراداده‌هایی مانند اطلاعات EXIF را حذف کند؛ حفظ فراداده تضمین نشده است.</li>
+      </ul>
+      <aside class="note warning"><strong>ملاحظهٔ عملی:</strong> تصویرهای بسیار بزرگ به حافظهٔ بیشتری نیاز دارند. سقف ابعاد Canvas، پشتیبانی AVIF و کارایی رمزگذار بر اساس مرورگر و دستگاه متفاوت است.</aside>
+    </section>
+
+    <section id="validation">
+      <h2>۹. اعتبارسنجی، آزمون و محدودیت‌ها</h2>
+      <h3>بررسی‌های انجام‌شده</h3>
+      <ul>
+        <li>فرمان <code>npm run build</code>، شامل بررسی TypeScript و ساخت Vite، با موفقیت اجرا شده است.</li>
+        <li>سناریوی مرورگر برای خروجی WebP بررسی شده است: MIME واقعی، پسوند فایل، رسیدن به سقف حجم همراه با کاهش ابعاد و نمایش مشخصات خروجی.</li>
+        <li>تعامل کشیدن خط مقایسه روی تصویر و موقعیت‌یابی مرکزی اجزای خروجی در مرورگر بررسی شده است.</li>
+      </ul>
+      <h3>محدودیت‌ها و موارد قابل توسعه</h3>
+      <ul>
+        <li>در مخزن فعلی آزمون خودکار و فرمان تست در <code>package.json</code> تعریف نشده است.</li>
+        <li>فرمان lint در مخزن وجود دارد، اما اجرای ESLint بدون فایل پیکربندی ESLint ممکن نیست؛ بنابراین lint تأیید نشده است.</li>
+        <li>رمزگذاری خروجی تابع پشتیبانی Canvas در مرورگر است؛ پشتیبانی یک قالب روی یک مرورگر، پشتیبانی آن را در همهٔ مرورگرها تضمین نمی‌کند.</li>
+        <li>جست‌وجوی حجم، مبتنی بر تعداد محدودی رمزگذاری است؛ به‌خصوص در PNG ممکن است هدف بسیار کوچک با حفظ کیفیت lossless دست‌یافتنی نباشد.</li>
+        <li>متن رابط انتخاب فایل به drag and drop اشاره دارد، اما پیاده‌سازی فعلی از ورودی انتخاب فایل استفاده می‌کند و رویدادهای واقعی کشیدن‌و‌رهاکردن را ندارد.</li>
+        <li>در صورت نیاز آینده، می‌توان پردازش دسته‌ای، آزمون‌های واحد الگوریتم، آزمون سازگاری مرورگر و اندازه‌گیری کارایی تصاویر بزرگ را اضافه کرد.</li>
+      </ul>
+    </section>
+
     <section id="run">
-      <h2>اجرای پروژه</h2>
-      <p>برای نصب وابستگی‌ها و اجرای سرور توسعه:</p>
-      <pre><code>npm install
+      <h2>۱۰. راهنمای نصب و اجرا</h2>
+      <h3>پیش‌نیاز</h3>
+      <p>Node.js و npm نصب‌شده و دسترسی به بسته‌های تعریف‌شده در فایل lock.</p>
+      <h3>راه‌اندازی محیط توسعه</h3>
+      <pre><code>npm ci
 npm run dev</code></pre>
-      <p>فرمان‌های دیگر تعریف‌شده:</p>
+      <h3>ساخت و پیش‌نمایش نسخهٔ تولید</h3>
       <pre><code>npm run build
-npm run lint
 npm run start</code></pre>
       <ul>
-        <li><code>npm run build</code>: بررسی TypeScript و ساخت نسخهٔ تولیدی با Vite.</li>
-        <li><code>npm run lint</code>: اجرای ESLint روی فایل‌های TypeScript و TSX.</li>
-        <li><code>npm run start</code>: اجرای پیش‌نمایش محلی خروجی Vite؛ ابتدا باید build انجام شده باشد.</li>
-        <li>در <code>package.json</code> فرمان جداگانه‌ای برای تست خودکار تعریف نشده است.</li>
+        <li><code>npm ci</code> وابستگی‌ها را مطابق <code>package-lock.json</code> نصب می‌کند.</li>
+        <li><code>npm run dev</code> سرور توسعهٔ Vite را اجرا می‌کند.</li>
+        <li><code>npm run build</code> TypeScript را بررسی و پوشهٔ <code>dist/</code> را تولید می‌کند.</li>
+        <li><code>npm run start</code> خروجی ساخته‌شده را برای پیش‌نمایش محلی سرو می‌کند.</li>
       </ul>
     </section>
 
-    <section id="privacy">
-      <h2>حریم خصوصی و ملاحظات رفتاری</h2>
-      <ul>
-        <li>فایل تصویر به سرویس یا سرور ارسال نمی‌شود و پردازش در مرورگر انجام می‌گیرد.</li>
-        <li>پردازش به APIهای مرورگر مانند <code>fetch</code>، <code>createImageBitmap</code>، <code>canvas.toBlob</code> و نشانی‌های <code>blob:</code> وابسته است.</li>
-        <li>خروجی همواره JPEG است؛ در نتیجه تصویر PNG نیز به JPEG تبدیل می‌شود.</li>
-        <li>متن ناحیهٔ انتخاب تصویر می‌گوید «drag and drop»، اما کد فعلی ورودی انتخاب فایل را پیاده‌سازی کرده و رویدادهای مستقل کشیدن‌و‌رهاکردن ندارد.</li>
-        <li>حالت پوسته در <code>localStorage</code> ذخیره می‌شود؛ در نخستین بازدید، ترجیح رنگ سیستم‌عامل مبناست.</li>
-        <li>در خطای فشرده‌سازی، پیام و امکان تلاش دوباره نمایش داده می‌شود؛ مسیر پردازش شامل ارسال تصویر به سرور نیست.</li>
-      </ul>
-      <aside class="note">این فایل برای مطالعهٔ راحت‌تر فارسی، با جهت راست‌به‌چپ ساخته شده است. نسخهٔ Markdown گزارش نیز در <code>PROJECT_REPORT_FA.md</code> موجود است.</aside>
-    </section>
-
-    <section>
-      <h2>خلاصهٔ معماری</h2>
-      <p>معماری از سه بخش اصلی تشکیل شده است: مؤلفه‌های React مسئول نمایش و تعامل هستند؛ Redux Toolkit دادهٔ مشترک و مرحلهٔ گردش کار را نگه می‌دارد؛ و توابع کمکی پردازش تصویر و آزادسازی منابع مرورگر را انجام می‌دهند. رابط بر اساس مرحلهٔ جاری بازنمایی می‌شود و منطق پردازش از اجزای نمایشی جدا نگه داشته شده است.</p>
+    <section id="conclusion">
+      <h2>۱۱. جمع‌بندی</h2>
+      <p>IMGC نمونه‌ای از طراحی یک ابزار وب خصوصی‌محور و بدون backend است که قابلیت‌های تبدیل، تغییر اندازه و فشرده‌سازی را در ساختار فعلی React/Redux ارائه می‌دهد. استفاده از APIهای بومی مرورگر وابستگی‌های پردازش را کم نگه می‌دارد و رابط مقایسه و نمایش اندازهٔ واقعی، تصمیم‌گیری دربارهٔ خروجی را برای کاربر شفاف می‌کند. در عین حال، محدودیت رمزگذار مرورگر، حافظهٔ Canvas و نبود آزمون خودکار باید هنگام ارزیابی و توسعهٔ بعدی در نظر گرفته شوند.</p>
+      <figure>
+        <img src="preview.png" alt="نمایی از برنامهٔ IMGC">
+        <figcaption>نمای نمونهٔ رابط پروژه؛ ظاهر نهایی بر اساس مرحله و پوستهٔ انتخاب‌شده تغییر می‌کند.</figcaption>
+      </figure>
     </section>
 
     <footer>
-      <p>مستندات پروژهٔ IMGC · نسخهٔ فارسی</p>
+      <p><strong>گزارش دانشگاهی پروژهٔ IMGC</strong></p>
+      <p>شرح راه‌اندازی و قابلیت‌ها در <code>README.md</code> مخزن نیز ارائه شده است.</p>
     </footer>
   </main>
 </body>
