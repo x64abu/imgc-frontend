@@ -18,12 +18,14 @@ const ImageInfoC = () => {
 
     return (
         <div className="mb-5 flex flex-col items-center gap-2 text-center">
-            {imageURL && <img src={imageURL} alt="" className="h-20 max-w-full rounded object-contain" />}
+            {currentStage !== "Output" && imageURL && (
+                <img src={imageURL} alt="" className="h-20 max-w-full rounded object-contain" />
+            )}
             <p className="max-w-full break-all text-xs text-gray-600 dark:text-[#b3b3b3]">
                 {imageName} · {imageWidth} × {imageHeight}
             </p>
             {currentStage === "Output" ? (
-                <div className="grid w-full grid-cols-2 gap-2 text-xs text-gray-600 dark:text-[#b3b3b3] sm:grid-cols-3">
+                <div className="grid w-full max-w-xl grid-cols-1 place-items-center gap-2 text-center text-xs text-gray-600 dark:text-[#b3b3b3] sm:grid-cols-3">
                     <p>Original: {prettyBytes(imageSize)} · {imageWidth} × {imageHeight}</p>
                     <p>Processed: {prettyBytes(outputSize)} · {outputWidth} × {outputHeight}</p>
                     <p className={reduction >= 0 ? "text-green-700 dark:text-green-400" : "text-amber-700 dark:text-amber-400"}>
