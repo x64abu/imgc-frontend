@@ -42,8 +42,29 @@ const BeforeAfterComparisonC = () => {
                         event.currentTarget.releasePointerCapture(event.pointerId);
                     }
                 }}
-                role="group"
-                aria-label="Before and after image comparison. Drag horizontally to compare."
+                role="slider"
+                aria-label="Before and after image comparison"
+                aria-orientation="horizontal"
+                tabIndex={0}
+                onKeyDown={(event) => {
+                    if (event.key === "ArrowLeft") {
+                        event.preventDefault();
+                        setPosition((current) => Math.max(0, current - 1));
+                    } else if (event.key === "ArrowRight") {
+                        event.preventDefault();
+                        setPosition((current) => Math.min(100, current + 1));
+                    } else if (event.key === "Home") {
+                        event.preventDefault();
+                        setPosition(0);
+                    } else if (event.key === "End") {
+                        event.preventDefault();
+                        setPosition(100);
+                    }
+                }}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={position}
+                aria-valuetext={`${position}% original visible`}
             >
                 <img
                     src={outputURL}
@@ -70,17 +91,6 @@ const BeforeAfterComparisonC = () => {
                 <span className="absolute left-2 top-2 cursor-ew-resize rounded bg-black/60 px-2 py-1 text-xs text-white">Original</span>
                 <span className="absolute right-2 top-2 cursor-ew-resize rounded bg-black/60 px-2 py-1 text-xs text-white">Processed</span>
             </div>
-            <label className="sr-only" htmlFor="comparison-slider">Compare original and processed image</label>
-            <input
-                id="comparison-slider"
-                type="range"
-                min="0"
-                max="100"
-                value={position}
-                onChange={(event) => setPosition(Number(event.target.value))}
-                className="mt-3 w-full accent-gray-600"
-                aria-valuetext={`${position}% original visible`}
-            />
         </div>
     );
 };
