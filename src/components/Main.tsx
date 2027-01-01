@@ -6,11 +6,11 @@ import OutputC from "./Output";
 
 const MainC = () => {
     return (
-        <div className="flex items-center justify-center w-[345px] mx-auto">
-            <label htmlFor="dropzone-file" className="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-500 border-dashed rounded-lg cursor-pointer dark:border-[#8f8d8de0]">
+        <main className="flex w-full flex-1 items-center justify-center px-4 py-6">
+            <div className="w-full max-w-2xl p-5 text-gray-900 dark:text-gray-100 sm:p-7">
                 <RenderCurrentStage />
-            </label>
-        </div >
+            </div>
+        </main>
     );
 }
 

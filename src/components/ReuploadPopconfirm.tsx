@@ -1,13 +1,18 @@
 import { ExclamationOutlined } from "@ant-design/icons";
 import { Button, ConfigProvider, Popconfirm } from "antd";
-import { useDispatch } from "react-redux";
-import { setIsFailed } from "../redux/image-reducer";
+import { useDispatch, useSelector } from "react-redux";
+import type { ImageState } from "../redux/image-reducer";
+import { setErrorMessage, setIsFailed } from "../redux/image-reducer";
 
 const ReuploadPopconfirmC = () => {
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
+  const errorMessage = useSelector((state: { image: ImageState }) => state.image.errorMessage);
 
   return (
     <>
+      <p className="mb-3 text-center text-sm text-red-600 dark:text-red-400" role="alert">
+        {errorMessage || "Image processing failed."}
+      </p>
       <ConfigProvider
         theme={{
           components: {
@@ -18,9 +23,12 @@ const ReuploadPopconfirmC = () => {
         }}
       >
         <Popconfirm
-          title="Compression Failed!"
-          description="Do you want to try compressing it again?"
-          onConfirm={() => { dispatch(setIsFailed(false)) }}
+          title="Processing failed"
+          description="Retry with these settings?"
+          onConfirm={() => {
+            dispatch(setErrorMessage(""));
+            dispatch(setIsFailed(false));
+          }}
           okText="Yes"
           cancelText="No"
         >

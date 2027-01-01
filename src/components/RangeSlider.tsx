@@ -1,18 +1,23 @@
-import { ConfigProvider, InputNumber, Slider } from "antd";
+import { ConfigProvider, Slider } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { setQualityValue } from "../redux/image-reducer";
+import type { ImageState } from "../redux/image-reducer";
 
 
 const RangeSliderC = () => {
     const dispatch = useDispatch()
-    const { qualityValue } = useSelector((state: any) => state.image)
+    const { qualityValue } = useSelector((state: { image: ImageState }) => state.image)
 
-    const setQuality = (newValue: any) => {
-        dispatch(setQualityValue(newValue))
+    const setQuality = (newValue: number | null) => {
+        if (newValue !== null) dispatch(setQualityValue(newValue))
     };
 
     return (
-        <div className="flex w-full justify-center no-transition">
+        <div className="mb-3 w-full no-transition">
+            <div className="mb-1 flex items-center justify-between text-sm">
+                <label htmlFor="quality-slider">Quality</label>
+                <span className="text-gray-500 dark:text-[#b3b3b3]">{qualityValue}%</span>
+            </div>
             <ConfigProvider theme={{
                 components: {
                     Slider: {
@@ -25,31 +30,17 @@ const RangeSliderC = () => {
                         trackHoverBg: '#6b7280',
                         colorPrimaryBorderHover: '#6b7280'
                     },
-                    InputNumber: {
-                        controlHeight: 15,
-                        controlWidth: 57,
-                        paddingSM: 6,
-                        hoverBorderColor: "#6b7280",
-                        activeBorderColor: "rgb(74, 80, 91)",
-                        handleHoverColor: "#6b7280"
-                    }
                 },
             }}>
                 <Slider
+                    id="quality-slider"
                     min={1}
                     max={95}
                     value={qualityValue}
                     onChange={setQuality}
-                    className="w-1/2 mr-[20px]"
+                    className="w-full"
                     handleStyle={{}}
                     tooltip={{ formatter: null }}
-                />
-                <InputNumber
-                    min={1}
-                    max={95}
-                    value={qualityValue}
-                    onChange={setQuality}
-                    className="h-[30px]"
                 />
             </ConfigProvider>
         </div>
