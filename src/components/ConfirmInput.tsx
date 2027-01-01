@@ -7,6 +7,7 @@ import RangeSliderC from "./RangeSlider";
 import ConfirmButtonsC from "./ConfirmButtons";
 
 const fieldClass = "rounded border border-gray-400 bg-transparent px-2 py-1.5 text-sm text-gray-900 dark:border-gray-600 dark:text-gray-100";
+const optionClass = "bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100";
 
 const ConfirmInputC = () => {
     const dispatch = useDispatch();
@@ -65,10 +66,10 @@ const ConfirmInputC = () => {
                         value={outputFormat}
                         onChange={(event) => setOptions({ outputFormat: event.target.value as OutputFormat })}
                     >
-                        <option value="image/jpeg">JPEG</option>
-                        <option value="image/png">PNG (transparency)</option>
-                        <option value="image/webp">WebP (transparency)</option>
-                        <option value="image/avif">AVIF (transparency)</option>
+                        <option className={optionClass} value="image/jpeg">JPEG</option>
+                        <option className={optionClass} value="image/png">PNG (transparency)</option>
+                        <option className={optionClass} value="image/webp">WebP (transparency)</option>
+                        <option className={optionClass} value="image/avif">AVIF (transparency)</option>
                     </select>
                 </div>
 
@@ -95,9 +96,9 @@ const ConfirmInputC = () => {
                             });
                         }}
                     >
-                        <option value="original">Keep original dimensions</option>
-                        <option value="dimensions">Custom width and height</option>
-                        <option value="percentage">Resize by percentage</option>
+                        <option className={optionClass} value="original">Keep original dimensions</option>
+                        <option className={optionClass} value="dimensions">Custom width and height</option>
+                        <option className={optionClass} value="percentage">Resize by percentage</option>
                     </select>
                     {resizeMode === "dimensions" && (
                         <div className="flex flex-wrap items-end gap-3">
@@ -175,8 +176,8 @@ const ConfirmInputC = () => {
                                     value={targetUnit}
                                     onChange={(event) => setOptions({ targetUnit: event.target.value as TargetUnit })}
                                 >
-                                    <option>KB</option>
-                                    <option>MB</option>
+                                    <option className={optionClass}>KB</option>
+                                    <option className={optionClass}>MB</option>
                                 </select>
                             </div>
                             <label className="flex items-center gap-2 text-xs text-gray-600 dark:text-[#b3b3b3]">

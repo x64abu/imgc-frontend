@@ -30,7 +30,7 @@ const OutputButtonsC = () => {
                 },
             },
         }}>
-            <div className="flex flex-wrap justify-center gap-2">
+            <div className="flex w-full flex-wrap justify-center gap-2">
                 <a href={outputURL ?? undefined} download={downloadName}>
                     <Button type="primary" icon={<DownloadOutlined />}>Download</Button>
                 </a>
@@ -46,14 +46,15 @@ const OutputButtonsC = () => {
                     />
                 )}
             </div>
-            <Button
-                type="primary"
-                icon={<ReloadOutlined />}
-                className="mt-3"
-                onClick={() => newInputHandler(dispatch, imageURL, outputURL)}
-            >
-                Compress another image
-            </Button>
+            <div className="mt-3 flex w-full justify-center">
+                <Button
+                    type="primary"
+                    icon={<ReloadOutlined />}
+                    onClick={() => newInputHandler(dispatch, imageURL, outputURL)}
+                >
+                    Compress another image
+                </Button>
+            </div>
         </ConfigProvider>
     );
 };
