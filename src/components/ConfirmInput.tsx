@@ -6,7 +6,7 @@ import ImageInfoC from "./ImageInfo";
 import RangeSliderC from "./RangeSlider";
 import ConfirmButtonsC from "./ConfirmButtons";
 
-const fieldClass = "rounded border border-gray-400 bg-transparent px-2 py-1.5 text-sm dark:border-gray-600";
+const fieldClass = "rounded border border-gray-400 bg-transparent px-2 py-1.5 text-sm text-gray-900 dark:border-gray-600 dark:text-gray-100";
 
 const ConfirmInputC = () => {
     const dispatch = useDispatch();
@@ -54,7 +54,7 @@ const ConfirmInputC = () => {
     };
 
     return (
-        <section className="w-full">
+        <section className="w-full text-gray-900 dark:text-gray-100">
             <ImageInfoC />
             <div className="mx-auto w-full max-w-lg space-y-4">
                 <div className="space-y-1.5">

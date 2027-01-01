@@ -7,7 +7,7 @@ import OutputC from "./Output";
 const MainC = () => {
     return (
         <main className="flex w-full flex-1 items-center justify-center px-4 py-6">
-            <div className="w-full max-w-2xl rounded-lg border border-gray-400 p-5 dark:border-[#8f8d8de0] sm:p-7">
+            <div className="w-full max-w-2xl p-5 text-gray-900 dark:text-gray-100 sm:p-7">
                 <RenderCurrentStage />
             </div>
         </main>
